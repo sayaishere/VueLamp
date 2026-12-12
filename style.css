@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.hero {
+    background: #1d2026;
+    min-height: 100vh;
+    width: 100%;
+    color: #fff;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    padding: 20px 5%;
+    position: relative;
+    z-index: 10;
+}
+
+nav .menu-img {
+    width: 25px;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+nav .logo {
+    width: 140px;
+    cursor: pointer;
+}
+
+nav ul {
+    flex: 1;
+    text-align: right;
+}
+
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #00986f;
+}
+
+button#btn {
+    background: #efefef;
+    height: 30px;
+    width: 60px;
+    border-radius: 20px;
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+button#btn span {
+    display: block;
+    background: #999;
+    height: 26px;
+    width: 26px;
+    border-radius: 50%;
+    margin-left: 2px;
+    transition: background 0.5s, margin-left 0.5s;
+}
+
+button#btn.active {
+    background: #00986f;
+}
+
+button#btn.active span {
+    background: #fff;
+    margin-left: 31px;
+}
+
+.lamp-container {
+    position: absolute;
+    top: -20px;
+    left: 20%;
+    width: 200px;
+    pointer-events: none;
+
+}
+
+.lamp {
+    width: 100%;
+    display: block;
+}
+
+.light {
+    position: absolute;
+    top: 97%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    margin-left: -10px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.on {
+    opacity: 1;
+}
+
+.text-container {
+    max-width: 600px;
+    margin-top: 7%;
+    margin-left: 50%;
+    padding-right: 5%;
+    position: relative;
+    z-index: 2;
+}
+
+.text-container h1 {
+    font-size: clamp(42px, 6vw, 80px);
+    /* Fluid typography */
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.text-container p {
+    line-height: 1.6;
+    color: #d1d5db;
+}
+
+.text-container a {
+    text-decoration: none;
+    background: #00986f;
+    padding: 14px 40px;
+    display: inline-block;
+    color: #fff;
+    font-size: 18px;
+    margin-top: 30px;
+    border-radius: 30px;
+    transition: background 0.3s;
+}
+
+.text-container a:hover {
+    background: #007f5d;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 120px;
+}
+
+.control .line {
+    width: 250px;
+    height: 4px;
+    background: #fff;
+    margin: 0 20px;
+    border-radius: 2px;
+}
+
+.control .line span {
+    width: 50%;
+    height: 8px;
+    margin-top: -2px;
+    border-radius: 4px;
+    background-color: #00986f;
+    display: block;
+}
+
+@media (max-width: 992px) {
+    .lamp-container {
+        left: 10%;
+        width: 170px;
+    }
+
+    .light {
+        width: 550px;
+    }
+
+    .text-container {
+        margin-left: 42%;
+    }
+
+    nav ul li {
+        margin: 0 12px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        justify-content: space-between;
+    }
+
+
+    nav ul {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #262a33;
+        text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul.show-menu {
+        max-height: 300px;
+        padding: 15px 0;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 15px 0;
+    }
+
+    nav .logo {
+        margin-right: auto;
+    }
+
+
+    .lamp-container {
+        position: relative;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        margin-bottom: 10px;
+    }
+
+    .light {
+        width: 450px;
+        margin-left: -6px;
+    }
+
+    .text-container {
+        margin: 10px auto 0;
+        padding: 0 24px;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .text-container a {
+        padding: 12px 32px;
+        font-size: 16px;
+    }
+
+    .control {
+        justify-content: center;
+        margin-top: 60px;
+    }
+
+    .control .line {
+        width: 160px;
+    }
+}
